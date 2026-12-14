@@ -202,9 +202,9 @@ const SCREENS = {
     </div>` },
 
   /* The working flows from the demo, opened inside the app */
-  book: { tabs: false, flow: (q) => `/demo.html?embed${q.dest ? `&dest=${encodeURIComponent(q.dest)}` : ''}#ride/${q.dest ? 'choose' : 'search'}`, title: 'Book a ride' },
-  drive: { tabs: false, flow: () => '/demo.html?embed#drive/offline', title: 'Driver mode' },
-  business: { tabs: false, flow: () => '/demo.html?embed#teams/overview', title: 'Business profile' }
+  book: { tabs: false, flow: (q) => `./demo.html?embed${q.dest ? `&dest=${encodeURIComponent(q.dest)}` : ''}#ride/${q.dest ? 'choose' : 'search'}`, title: 'Book a ride' },
+  drive: { tabs: false, flow: () => './demo.html?embed#drive/offline', title: 'Driver mode' },
+  business: { tabs: false, flow: () => './demo.html?embed#teams/overview', title: 'Business profile' }
 };
 const NAMES = { splash: 'Opening screen', home: 'Home', services: 'Services', activity: 'Activity', trip: 'Trip receipt', account: 'Account', wallet: 'Wallet', book: 'Book a ride', drive: 'Driver mode', business: 'Business profile' };
 

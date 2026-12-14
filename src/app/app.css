@@ -230,5 +230,14 @@ body { min-height: 100dvh; background: var(--color-paper-2); }
 @media (max-width: 40rem) {
   .a-bar__links a:not([aria-current]):last-child { display: none; }
   .wordmark { font-size: 1.25rem; }
+  /* Under the phone: a short intro and one swipeable row of screens, not a tall list */
+  .a-side { gap: var(--space-sm); padding: var(--space-lg) var(--gutter) var(--space-xl); }
+  .a-side h1 { font-size: var(--text-2xl); }
+  .a-side p { font-size: var(--text-sm); }
+  .a-jump { display: flex; gap: var(--space-xs); overflow-x: auto; margin: var(--space-xs) calc(-1 * var(--gutter)) 0; padding: var(--space-2xs) var(--gutter); border-left: 0; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+  .a-jump::-webkit-scrollbar { display: none; }
+  .a-jump li { flex: none; }
+  .a-jump a { min-height: 44px; margin: 0; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); white-space: nowrap; }
+  .a-jump a[aria-current] { border-color: var(--color-field); background: var(--color-field); color: var(--color-field-ink); }
 }
 @media (prefers-reduced-motion: reduce) { .app[data-screen="splash"] * { animation: none !important; } }

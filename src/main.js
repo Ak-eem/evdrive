@@ -216,19 +216,19 @@ const POSTER_ALT = {
 function routeFrame(route) {
   try {
     const w = frame.contentWindow;
-    if (w && w.location.pathname.endsWith('/demo.html')) { w.location.hash = route; return; }
+    if (w && w.location.pathname.endsWith('./demo.html')) { w.location.hash = route; return; }
   } catch (e) { /* not loaded yet: fall through */ }
-  frame.src = `/demo.html?embed#${route}`;
+  frame.src = `./demo.html?embed#${route}`;
 }
 /* The moments called out around the phone: half on each side, numbered like chapters */
-const callout = ([title, line, route], i) => `<li><a class="callout" href="/demo.html#${route}" data-route="${route}"><span class="callout__n">${String(i + 1).padStart(2, '0')}</span><span class="callout__t">${title}</span><span class="callout__l">${line}</span></a></li>`;
+const callout = ([title, line, route], i) => `<li><a class="callout" href="./demo.html#${route}" data-route="${route}"><span class="callout__n">${String(i + 1).padStart(2, '0')}</span><span class="callout__t">${title}</span><span class="callout__l">${line}</span></a></li>`;
 function setTry(next) {
   const list = TRY[next], half = Math.ceil(list.length / 2);
   $('[data-try-left]').innerHTML = list.slice(0, half).map((c, i) => callout(c, i)).join('');
   $('[data-try-right]').innerHTML = list.slice(half).map((c, i) => callout(c, i + half)).join('');
-  $('[data-try-poster]').href = `/demo.html#${list[0][2]}`;
+  $('[data-try-poster]').href = `./demo.html#${list[0][2]}`;
   const img = $('[data-try-img]');
-  img.src = `/img/demo-${next}.webp`;
+  img.src = `./img/demo-${next}.webp`;
   img.alt = POSTER_ALT[next];
   if (frame) routeFrame(next);
 }

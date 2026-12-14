@@ -301,6 +301,16 @@ li.state { margin-top: var(--space-xs); }
   .d-seats a { padding: 0 var(--space-sm); }
   .sheet { padding-inline: var(--space-md); }
   .sheet__foot { margin-inline: calc(-1 * var(--space-md)); padding-inline: var(--space-md); }
+  /* Under the phone: a short intro and one swipeable row of steps, not a tall list */
+  .panel { gap: var(--space-md); padding: var(--space-lg) var(--gutter) var(--space-xl); }
+  .panel__title { font-size: var(--text-xl); }
+  .panel__line { font-size: var(--text-sm); }
+  .panel__steps { display: flex; gap: var(--space-xs); overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: var(--space-2xs) var(--gutter); border-left: 0; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+  .panel__steps::-webkit-scrollbar { display: none; }
+  .panel__steps li { flex: none; }
+  .panel__steps button { width: auto; min-height: 44px; margin: 0; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); white-space: nowrap; }
+  .panel__steps button[aria-current="step"] { border-color: var(--color-field); background: var(--color-field); color: var(--color-field-ink); }
+  .panel__cases { padding: var(--space-sm) var(--space-md); }
 }
 /* Inside the landing page (demo.html?embed): the phone and nothing else */
 .is-embed body { min-height: 0; background: transparent; }

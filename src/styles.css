@@ -332,3 +332,77 @@ html:not(.js) .seats a[aria-current="page"] { background: var(--color-field); }
   .seats a { padding: 0 var(--space-sm); font-size: var(--text-sm); }
   .wordmark { font-size: 1.25rem; }
 }
+
+/* ---------- Phones: fewer boxes, less to read, shorter scroll ---------- */
+@media (max-width: 40rem) {
+  /* Hero: the sample screen keeps its big figure and two rows (pickup and battery) */
+  .hero__grid { gap: var(--space-lg); }
+  .hero__line { margin-top: var(--space-md); }
+  .hero__actions { margin-top: var(--space-lg); }
+  .screen__card { gap: var(--space-sm); padding: var(--space-md) var(--space-lg) var(--space-lg); }
+  .screen__rows > div:nth-child(2), .screen__rows > div:nth-child(3) { display: none; }
+
+  /* The band: one line of words is enough on a small screen */
+  .band { padding-block: var(--space-lg); }
+  .band__row[data-band="2"] { display: none; }
+
+  /* One trip: a numbered list on the green, not four tall cards */
+  .ride__pin { padding-block: var(--space-2xl) var(--space-xl); gap: var(--space-md); }
+  .ride__battery { display: none; }
+  .ride__track { gap: 0; }
+  .stop { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-sm); row-gap: var(--space-3xs); padding: var(--space-md) 0; border-radius: 0; border-top: 1px solid color-mix(in oklab, var(--color-field-ink) 18%, transparent); background: none; }
+  .stop:hover { transform: none; box-shadow: none; }
+  .stop__n { grid-row: span 2; font-size: 2.25rem; }
+  .stop h3 { margin-top: 0; font-size: var(--text-xl); }
+  .stop p { font-size: var(--text-md); }
+
+  /* The app: the phone and one button; its six moments live inside the demo itself */
+  .try { padding-block: var(--space-2xl); }
+  .try__line { font-size: var(--text-md); }
+  .try__stage { margin-top: var(--space-xl); }
+  .try__side { display: none; }
+  .try__poster { width: min(100%, 19rem); }
+  .try__more { margin-top: var(--space-lg); }
+
+  /* The photograph: a pause, not a whole screen */
+  .still { height: 56svh; min-height: 22rem; }
+  .still__cap { bottom: var(--space-xl); font-size: 2.5rem; }
+
+  /* The meter: figures read as rows, number beside its meaning */
+  .trip { padding-block: var(--space-2xl); }
+  .trip__grid { gap: var(--space-xl); }
+  .trip__head > p { font-size: var(--text-md); }
+  .modes { margin-top: var(--space-lg); }
+  .trip .meter { margin-top: var(--space-lg); }
+  .figures > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-md); padding: var(--space-md) 0; }
+  .figures dt { font-size: 2rem; }
+  .figures dt [data-unit] { font-size: var(--text-md); letter-spacing: 0; }
+  .figures dd { font-size: var(--text-sm); }
+  .trip__note { margin-top: var(--space-md); font-size: var(--text-xs); }
+
+  /* The battery's road: tighter */
+  .after { padding-block: var(--space-2xl); }
+  .after__intro { font-size: var(--text-md); }
+  .after__line { margin-top: var(--space-xl); gap: var(--space-lg); }
+  .after__line h3 { font-size: var(--text-lg); }
+
+  /* Questions: smaller rows */
+  .faq { padding-block: var(--space-2xl); }
+  .faq__grid { gap: var(--space-lg); }
+  .faq__head p { font-size: var(--text-md); }
+  .faq summary { min-height: 56px; padding-block: var(--space-sm); font-size: var(--text-md); font-weight: 500; }
+  .faq details p { font-size: var(--text-md); }
+
+  /* The close: three doors at a size a phone can hold */
+  .start { padding-block: var(--space-2xl); }
+  .start__title { margin-bottom: var(--space-lg); font-size: 2.75rem; }
+  .door { padding: var(--space-md) 0; }
+  .door__name { font-size: 2.5rem; }
+  .door__body { padding-top: var(--space-xs); }
+  .door__line { font-size: var(--text-md); }
+  .door__stores { margin-top: var(--space-sm); font-size: var(--text-sm); }
+
+  /* Footer: the giant wordmark steps back */
+  .foot { padding-top: var(--space-xl); }
+  .foot__giant { margin-top: var(--space-lg); font-size: 22vw; }
+}

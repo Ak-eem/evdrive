@@ -12,3 +12,15 @@
 .gallery__grid iframe:focus { outline: 3px solid var(--color-focus); outline-offset: 4px; }
 .gallery__grid a { font-weight: 600; color: var(--color-ink); text-underline-offset: 0.2em; }
 .gallery__grid a:hover { color: var(--color-accent); }
+
+/* Phones: one phone at a time, swipe for the next, instead of twelve stacked screens */
+@media (max-width: 40rem) {
+  .gallery { padding: var(--space-xl) 0 var(--space-2xl); }
+  .gallery h1, .gallery__line { padding-inline: var(--gutter); }
+  .gallery h1 { font-size: 2.5rem; }
+  .gallery__line { font-size: var(--text-md); }
+  .gallery__grid { display: flex; gap: var(--space-md); overflow-x: auto; margin-top: var(--space-lg); padding: var(--space-md) var(--gutter) var(--space-xl); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .gallery__grid::-webkit-scrollbar { display: none; }
+  .gallery__grid li { flex: 0 0 76%; scroll-snap-align: center; }
+  .gallery__grid iframe { max-width: none; }
+}
